@@ -1,5 +1,6 @@
 package com.feiniaojin.gracefulresponse.advice;
 
+import com.feiniaojin.gracefulresponse.GracefulResponseConvertException;
 import com.feiniaojin.gracefulresponse.GracefulResponseException;
 import com.feiniaojin.gracefulresponse.GracefulResponseProperties;
 import com.feiniaojin.gracefulresponse.advice.lifecycle.exception.ControllerAdviceHttpProcessor;
@@ -41,6 +42,9 @@ public class FrameworkExceptionAdvice extends AbstractControllerAdvice
     public Response process(HttpServletRequest request, HttpServletResponse response, @Nullable Object handler, Exception exception) {
         if(exception instanceof GracefulResponseException gracefulResponseException){
             ResponseStatus statusLine = fromGracefulResponseExceptionInstance(gracefulResponseException);
+            if (exception instanceof GracefulResponseConvertException) {
+                statusLine.setConvertMsg(((GracefulResponseConvertException) exception).getFunction());
+            }
             return responseFactory.newInstance(statusLine);
         }
         return null;

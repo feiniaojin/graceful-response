@@ -5,7 +5,7 @@ package com.feiniaojin.gracefulresponse;
  *
  * @author twolf
  */
-public class GracefulResponseDataException extends GracefulResponseException {
+public class GracefulResponseDataException extends GracefulResponseConvertException {
 
     /**
      * 响应数据

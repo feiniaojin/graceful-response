@@ -29,7 +29,6 @@ import java.util.concurrent.CopyOnWriteArrayList;
  */
 @Order(2000)
 @ControllerAdvice
-@ConditionalOnProperty(prefix = "graceful-response", name = "i18n", havingValue = "true")
 public class GrI18nResponseBodyAdvice extends AbstractResponseBodyAdvice implements ResponseBodyAdvicePredicate, ResponseBodyAdviceProcessor {
 
     private static final String[] EMPTY_ARRAY = new String[0];
@@ -47,9 +46,13 @@ public class GrI18nResponseBodyAdvice extends AbstractResponseBodyAdvice impleme
             ResponseStatus bodyStatus = res.getStatus();
             String code = bodyStatus.getCode();
             String renderMsg = grMessageSource.getMessage(code, EMPTY_ARRAY, null, locale);
-            //有国际化配置的才会替换，否则使用默认配置的
+             //有国际化配置的才会替换，否则使用默认配置的
             if (StringUtils.hasText(renderMsg)) {
-                bodyStatus.setMsg(renderMsg);
+                if (bodyStatus.convertMsg() != null) {
+                    bodyStatus.setMsg(bodyStatus.convertMsg().apply(renderMsg));
+                } else {
+                    bodyStatus.setMsg(renderMsg);
+                }
             }
         }
         return body;

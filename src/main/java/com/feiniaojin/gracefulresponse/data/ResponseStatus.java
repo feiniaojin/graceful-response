@@ -1,5 +1,9 @@
 package com.feiniaojin.gracefulresponse.data;
 
+import com.feiniaojin.gracefulresponse.function.ConvertFunction;
+
+import java.util.function.Function;
+
 /**
  * @author <a href="mailto:qinyujie@gingo.cn">Yujie</a>
  * @version 0.1
@@ -36,4 +40,17 @@ public interface ResponseStatus {
      * @return
      */
     String getMsg();
+
+    /**
+     * 设置转换函数
+     * @param func
+     */
+    void setConvertMsg(ConvertFunction func);
+    /**
+     * 添加一个转换消息的消息处理器
+     * @return 默认返回null不转换
+     */
+    default ConvertFunction convertMsg() {
+        return null;
+    }
 }

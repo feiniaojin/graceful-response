@@ -2,6 +2,7 @@ package com.feiniaojin.gracefulresponse.defaults;
 
 
 import com.feiniaojin.gracefulresponse.data.ResponseStatus;
+import com.feiniaojin.gracefulresponse.function.ConvertFunction;
 
 /**
  * 默认的ResponseStatus实现
@@ -21,6 +22,11 @@ public class DefaultResponseStatus implements ResponseStatus {
      * 响应信息.
      */
     private String msg;
+
+    /**
+     * 转换方法
+     */
+    private ConvertFunction func;
 
     public DefaultResponseStatus() {
     }
@@ -54,5 +60,15 @@ public class DefaultResponseStatus implements ResponseStatus {
     @Override
     public String getMsg() {
         return msg;
+    }
+
+    @Override
+    public void setConvertMsg(ConvertFunction func) {
+        this.func = func;
+    }
+
+    @Override
+    public ConvertFunction convertMsg() {
+        return func;
     }
 }

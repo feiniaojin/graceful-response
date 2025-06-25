@@ -7,7 +7,7 @@ import com.feiniaojin.gracefulresponse.data.ResponseStatus;
  *
  * @author qinyujie
  */
-public class GracefulResponseRejectException extends GracefulResponseException {
+public class GracefulResponseRejectException extends GracefulResponseConvertException {
 
     public GracefulResponseRejectException() {
     }
