@@ -45,6 +45,12 @@ public class AutoConfig {
     }
 
     @Bean
+    @ConditionalOnProperty(prefix = "graceful-response", name = "i18n", havingValue = "true")
+    public GrI18nResponseBodyAdvice grI18nResponseBodyAdvice() {
+        return new GrI18nResponseBodyAdvice();
+    }
+
+    @Bean
     @ConditionalOnMissingBean(value = {ResponseFactory.class})
     public ResponseFactory responseBeanFactory() {
         return new DefaultResponseFactory();

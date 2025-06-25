@@ -2,6 +2,7 @@ package com.feiniaojin.gracefulresponse;
 
 import com.feiniaojin.gracefulresponse.api.AssertFunction;
 import com.feiniaojin.gracefulresponse.data.ResponseStatus;
+import com.feiniaojin.gracefulresponse.function.ConvertFunction;
 
 /**
  * GracefulResponse工具类
@@ -22,6 +23,25 @@ public class GracefulResponse {
      */
     public static void raiseException(String code, String msg) {
         throw new GracefulResponseException(code, msg);
+    }
+
+    /**
+     * 增加一个转换函数
+     * @param code
+     * @param msg
+     * @param function
+     */
+    public static void raiseException(String code, String msg, ConvertFunction function) {
+        throw new GracefulResponseConvertException(code, msg, function);
+    }
+
+    /**
+     * 增加一个转换函数
+     * @param code
+     * @param function
+     */
+    public static void raiseException(String code, ConvertFunction function) {
+        throw new GracefulResponseConvertException(code, function);
     }
 
     /**
@@ -88,6 +108,23 @@ public class GracefulResponse {
             assertFunction.doAssert();
         } catch (Exception e) {
             throw new GracefulResponseDataException(code, e.getMessage(), e, data);
+        }
+    }
+
+    /**
+     * 增加消息转换
+     * @param code
+     * @param data
+     * @param assertFunction
+     * @param function
+     */
+    public static void wrapAssert(String code, Object data, AssertFunction assertFunction, ConvertFunction function) {
+        try {
+            assertFunction.doAssert();
+        } catch (Exception e) {
+            GracefulResponseDataException gracefulResponseDataException = new GracefulResponseDataException(code, e.getMessage(), e, data);
+            gracefulResponseDataException.setFunction(function);
+            throw gracefulResponseDataException;
         }
     }
 

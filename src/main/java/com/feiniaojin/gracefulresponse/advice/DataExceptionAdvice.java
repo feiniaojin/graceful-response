@@ -1,5 +1,6 @@
 package com.feiniaojin.gracefulresponse.advice;
 
+import com.feiniaojin.gracefulresponse.GracefulResponseConvertException;
 import com.feiniaojin.gracefulresponse.GracefulResponseDataException;
 import com.feiniaojin.gracefulresponse.GracefulResponseException;
 import com.feiniaojin.gracefulresponse.GracefulResponseProperties;
@@ -52,7 +53,11 @@ public class DataExceptionAdvice extends AbstractControllerAdvice
         if (code == null) {
             code = properties.getDefaultErrorCode();
         }
-        return responseStatusFactory.newInstance(code, exception.getMsg());
+        ResponseStatus responseStatus = responseStatusFactory.newInstance(code, exception.getMsg());
+        if(exception instanceof GracefulResponseConvertException){
+           responseStatus.setConvertMsg(((GracefulResponseConvertException) exception).getFunction());
+        }
+        return responseStatus;
     }
 
     @Override

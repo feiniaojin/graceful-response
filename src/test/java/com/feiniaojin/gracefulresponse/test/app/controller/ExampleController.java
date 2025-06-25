@@ -4,9 +4,11 @@ import com.feiniaojin.gracefulresponse.GracefulResponse;
 import com.feiniaojin.gracefulresponse.api.ResponseFactory;
 import com.feiniaojin.gracefulresponse.api.ValidationStatusCode;
 import com.feiniaojin.gracefulresponse.data.Response;
+import com.feiniaojin.gracefulresponse.function.ConvertFunction;
 import com.feiniaojin.gracefulresponse.test.app.dto.UserInfoCommand;
 import com.feiniaojin.gracefulresponse.test.app.dto.UserInfoQuery;
 import com.feiniaojin.gracefulresponse.test.app.dto.UserInfoView;
+import com.feiniaojin.gracefulresponse.test.app.exceptions.MapperDemoException;
 import com.feiniaojin.gracefulresponse.test.app.exceptions.ReplaceMsgException;
 import com.feiniaojin.gracefulresponse.test.app.service.ExampleService;
 import com.feiniaojin.gracefulresponse.test.app.vo.Result;
@@ -293,5 +295,34 @@ public class ExampleController {
         result.setCode(0);
         result.setMsg("Ok");
         return result;
+    }
+
+    /**
+     * 测试Controller中方法对国际化的支持
+     * https://doc.feiniaojin.com/graceful-response/i18n.html
+     */
+    @RequestMapping("/raiseExceptionI18n")
+    public void raiseExceptionI18n() {
+        throw new MapperDemoException();
+    }
+
+    /**
+     * 测试Controller中方法对国际化的支持
+     * https://doc.feiniaojin.com/graceful-response/i18n.html
+     */
+    @RequestMapping("/raiseExceptionConvert")
+    public void raiseExceptionConvert() {
+        GracefulResponse.raiseException("1001",
+                s -> s+"123");
+    }
+
+    /**
+     * 测试Controller中方法对国际化的支持
+     * 增加一个消息
+     */
+    @RequestMapping("/raiseExceptionConvertWithMsg")
+    public void raiseExceptionConvertWithMsg() {
+        GracefulResponse.raiseException("1001","原始消息",
+                s -> s+"123");
     }
 }
