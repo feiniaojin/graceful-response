@@ -15,16 +15,16 @@ import java.util.Collections;
  * @version 0.1
  * @since 0.1
  */
-public class DefaultResponseImplStyle0 implements Response, Serializable {
+public class DefaultResponseImplStyle0<T> implements Response<T>, Serializable {
 
     private ResponseStatus status;
 
-    private Object payload = Collections.emptyMap();
+    private T payload ;
 
     public DefaultResponseImplStyle0() {
     }
 
-    public DefaultResponseImplStyle0(Object payload) {
+    public DefaultResponseImplStyle0(T payload) {
         this.payload = payload;
     }
 
@@ -39,12 +39,12 @@ public class DefaultResponseImplStyle0 implements Response, Serializable {
     }
 
     @Override
-    public void setPayload(Object obj) {
+    public void setPayload(T obj) {
         this.payload = obj;
     }
 
     @Override
-    public Object getPayload() {
+    public T getPayload() {
         return payload;
     }
 }

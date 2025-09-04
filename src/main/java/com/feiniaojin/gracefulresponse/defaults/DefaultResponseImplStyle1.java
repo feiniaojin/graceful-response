@@ -10,9 +10,9 @@ import java.util.Collections;
 /**
  * @author qinyujie
  */
-public class DefaultResponseImplStyle1 implements Response, Serializable {
+public class DefaultResponseImplStyle1<T> implements Response<T>, Serializable {
 
-    private Object data = Collections.emptyMap();
+    private T data ;
 
     private ResponseStatus status;
 
@@ -28,13 +28,13 @@ public class DefaultResponseImplStyle1 implements Response, Serializable {
     }
 
     @Override
-    public void setPayload(Object payload) {
+    public void setPayload(T payload) {
         this.data = payload;
     }
 
     @Override
     @JsonIgnore
-    public Object getPayload() {
+    public T getPayload() {
         return this.data;
     }
 
@@ -54,11 +54,11 @@ public class DefaultResponseImplStyle1 implements Response, Serializable {
         this.status.setMsg(msg);
     }
 
-    public Object getData() {
+    public T getData() {
         return data;
     }
 
-    public void setData(Object data) {
+    public void setData(T data) {
         this.data = data;
     }
 }
