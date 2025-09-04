@@ -4,6 +4,7 @@ package com.feiniaojin.gracefulresponse.defaults;
 import com.feiniaojin.gracefulresponse.data.Response;
 import com.feiniaojin.gracefulresponse.data.ResponseStatus;
 
+import java.io.Serializable;
 import java.util.Collections;
 
 /**
@@ -14,10 +15,10 @@ import java.util.Collections;
  * @version 0.1
  * @since 0.1
  */
-public class DefaultResponseImplStyle0 implements Response {
+public class DefaultResponseImplStyle0 implements Response, Serializable {
 
     private ResponseStatus status;
-    
+
     private Object payload = Collections.emptyMap();
 
     public DefaultResponseImplStyle0() {

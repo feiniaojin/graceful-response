@@ -3,6 +3,8 @@ package com.feiniaojin.gracefulresponse.defaults;
 
 import com.feiniaojin.gracefulresponse.data.ResponseStatus;
 
+import java.io.Serializable;
+
 /**
  * 默认的ResponseStatus实现
  *
@@ -10,7 +12,7 @@ import com.feiniaojin.gracefulresponse.data.ResponseStatus;
  * @version 0.1
  * @since 0.1
  */
-public class DefaultResponseStatus implements ResponseStatus {
+public class DefaultResponseStatus implements ResponseStatus, Serializable {
 
     /**
      * 响应码.
