@@ -9,7 +9,7 @@ import com.feiniaojin.gracefulresponse.data.ResponseStatus;
  * @author <a href="mailto:943868899@qq.com">Yujie</a>
  * @version 0.1
  */
-public interface ResponseFactory {
+public interface ResponseFactory<T> {
 
 
     /**
@@ -17,7 +17,7 @@ public interface ResponseFactory {
      *
      * @return
      */
-    Response newEmptyInstance();
+    Response<T> newEmptyInstance();
 
     /**
      * 创建新的空响应.
@@ -25,7 +25,7 @@ public interface ResponseFactory {
      * @param statusLine 响应行信息.
      * @return
      */
-    Response newInstance(ResponseStatus statusLine);
+    Response<T> newInstance(ResponseStatus statusLine);
 
     /**
      * 创建带有数据的响应.
@@ -34,14 +34,14 @@ public interface ResponseFactory {
      * @param data 响应数据
      * @return
      */
-    Response newInstance(ResponseStatus statusLine,Object data);
+    Response<T> newInstance(ResponseStatus statusLine,T data);
 
     /**
      * 创建新的响应.
      *
      * @return
      */
-    Response newSuccessInstance();
+    Response<T> newSuccessInstance();
 
     /**
      * 从数据中创建成功响应.
@@ -49,13 +49,13 @@ public interface ResponseFactory {
      * @param data 响应数据.
      * @return
      */
-    Response newSuccessInstance(Object data);
+    Response<T> newSuccessInstance(T data);
 
     /**
      * 创建新的失败响应.
      *
      * @return
      */
-    Response newFailInstance();
+    Response<T> newFailInstance();
 
 }
